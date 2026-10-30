@@ -2,7 +2,9 @@
 
 # MOG - My Own Games
 
-**DISCLAIMER:** this project is AI coded with a solid and continous human testing, full human projecting and supervision.
+**DISCLAIMER:** this project is AI coded with a solid and continuous human testing, full human projecting and supervision.
+
+**Status: beta.** MOG-Server and MOG-Client are in beta and provided as is. Back up your saves yourself too.
 
 <img src="../res/screenshots/Jazz2-install.gif">
 
@@ -83,9 +85,15 @@ This also means **multiple clients can benefit from a single server-side install
 
 The original installer stays on your server, so you don't need to copy it to every device or keep it alongside the installed game.
 
-The Client is also designed for **unattended installations**. It can manage the installation in the background and use the appropriate power-management behavior for the platform.
+Mods, patches and DLC can be kept on your server as addons and sent to or taken from the client. They are never mistaken for saves. MOG offers basic modding and is not a mod manager: for load order and conflicts, use dedicated software.
 
-On gaming handhelds such as the **Steam Deck**, the goal is to make this feel like a native Gaming Mode operation: start the installation, put the device aside, let the display turn off and the system enter its appropriate low-power state, and come back when the game is ready.
+Each installed game gets a desktop entry and a Steam shortcut, with the server's artwork. They start the game through Faugus Launcher, umu, Proton or Wine, and keep working without the client.
+
+Installs are driven by an OCR-based auto mode that presses the installer's own buttons. It is on by default. If it gets stuck or an install fails, you get a notification.
+
+The Client is also designed for **unattended installations**. Installs run in the background and can be resumed if interrupted.
+
+On gaming handhelds such as the **Steam Deck**, you can start an installation, put the device aside, and come back when the game is ready.
 
 No manual installer. No temporary installer copy. No babysitting the installation.
 
@@ -149,8 +157,10 @@ And with **save synchronization**, your saves can follow you between devices too
 </table>
 
 ## MOG Client
-**[MOG-Client](https://github.com/MOG-My-Own-Games/MOG-Client)** - We provide a simple GUi and CLI client that talks to a MOG-Server. Is available for Linux and Windows, however we encourage the developers to integrate MOG as a game provider in their related softwares.
+**[MOG-Client](https://github.com/MOG-My-Own-Games/MOG-Client)** - We provide a simple GUI and CLI client that talks to a MOG-Server. It is available for Linux (AppImage or pip) and Windows (exe), though the Windows build is still untested and testers are welcome. We also encourage developers to integrate MOG as a game provider in their related software.
 The client is fully usable with a controller, comfortable for PC gaming handhelds such as Steam Deck.
+
+The AppImage and exe builds check for a new release at startup and offer to update. The new file is downloaded, checked against the release's `SHA256SUMS.txt` (and its signature, where the build has the release key), and swapped in for the running one before the app restarts. You can turn the check off in Settings or with `MOG_NO_UPDATE_CHECK=1`. Flatpak and distro packages don't self-update.
 
 ### Screenshots
 
@@ -172,7 +182,7 @@ The client is fully usable with a controller, comfortable for PC gaming handheld
 ## Installation demo
 [![Installation demo](https://img.youtube.com/vi/feH7Jq6ueLg/0.jpg)](https://www.youtube.com/watch?v=feH7Jq6ueLg)
 
-NOTE: the video was maded before the graphics revamp
+NOTE: the video was made before the graphics revamp
 
 ## Where this came from
 
@@ -183,19 +193,14 @@ adapted from RomM's AGPLv3-licensed source (credited in `NOTICE.md` in that repo
 
 ## Getting started
 
-Spin your own server via docker conainer and download the client.
-Check the related repositories for full information.
+Run your own server with Docker Compose (it pulls the `xargonwan/mog-server` image), then download the client from the releases page.
+Check the related repositories for full information: the [MOG-Server README](https://github.com/MOG-My-Own-Games/MOG-Server#quick-start) has the quick start.
 
-## Importing saves in MOG
+## Adding a game you already have
 
-At the moment it is not possible to automatically import save data from the same version of a game played outside MOG. However, you can do it manually (tested on Linux) by running the game once:
+A game you already have outside MOG (from itch.io, or in a Wine prefix of its own) can be added to MOG so its saves are synced, without reinstalling it. In MOG Client, open the user menu and choose **Add local game**. MOG records the game's folder and prefix where they are, and never moves them. Once you pick the executable, the game gets its Play button and its saves are synced like any other MOG game. If MOG Server already has a game with the same name, you can pick it, so a second computer joins the first one's saves.
 
-- Install the game via Mog Client
-- Launch the game via Mog Client
-- Close the game
-- Copy the saves to the MOG installed game
-- Press "Backup Saves Now" on the MOG Launcher in the game options
-- In that case, they will be found and synced.
+For a game installed by MOG that you also had outside it, use Options > Saves... > **Import external saves...** to bring the old progress in.
 
 Alternatively, you can recreate the save structure and upload it. Check other games' structure by downloading a save bundle from the MOG Server.
 
@@ -214,8 +219,8 @@ MOG is free, and it will stay free. If you like it and want to chip in, you can 
 * **Game storefront:** MOG does not sell, distribute, or provide access to games. There is no marketplace or game catalogue.
 * **DRM bypass:** MOG does not crack games or remove DRM. It works with software and installers you are legitimately entitled to use.
 * **Compatibility layer:** MOG is not a replacement for Wine, Proton, or other compatibility technologies. It uses the environment available on the target system to run Windows games.
-* **An exposable server:** MOG is vibecoded and no security accessment was one on the code, so developers cannot ensure security. The developers highly suggest to **do not expose it on the internet**, keep it in the safe network of your LAN.
-Devlopers do not support such usage nor taking responsabilities for the use of this software.
+* **An exposable server:** MOG is vibecoded and no security assessment has been done on the code, so developers cannot ensure security. The developers highly suggest to **do not expose it on the internet**, keep it in the safe network of your LAN.
+Developers do not support such usage nor take responsibility for the use of this software.
 
 ## Developer integrations
 
@@ -234,9 +239,9 @@ Feel free to draw and share **fan art of Mog**! So we'd love to see what you com
 
 ## Licenses
 
-MOG-Server is licensed under **AGPLv3**.
+MOG-Server is licensed under **AGPL-3.0-or-later**.
 
-MOG-Client is licensed under **GPLv3**.
+MOG-Client is licensed under **GPL-3.0-or-later**.
 
 **Mog**, the MOG mascot, is released under a **Creative Commons license**. Fan art is welcome, provided it is not used to impersonate official MOG communications, promote hate or discrimination, or for political propaganda.
 
