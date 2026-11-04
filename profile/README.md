@@ -219,8 +219,9 @@ MOG is free, and it will stay free. If you like it and want to chip in, you can 
 * **Game storefront:** MOG does not sell, distribute, or provide access to games. There is no marketplace or game catalogue.
 * **DRM bypass:** MOG does not crack games or remove DRM. It works with software and installers you are legitimately entitled to use.
 * **Compatibility layer:** MOG is not a replacement for Wine, Proton, or other compatibility technologies. It uses the environment available on the target system to run Windows games.
-* **An exposable server:** MOG is vibecoded and no security assessment has been done on the code, so developers cannot ensure security. The developers highly suggest to **do not expose it on the internet**, keep it in the safe network of your LAN.
-Developers do not support such usage nor take responsibility for the use of this software.
+* **An exposable server:** MOG is developed through **Human-Directed Agentic Engineering**. While the software has undergone development and testing, it is not intended to be exposed directly to the internet. Developers strongly recommend **keeping it within a trusted LAN environment**.
+
+The project does not officially support internet-exposed deployments, nor do developers assume responsibility for risks arising from such usage.
 
 ## Developer integrations
 
