@@ -2,6 +2,8 @@
 
 # MOG - My Own Games
 
+**[Official website: mog-my-own-games.github.io](https://mog-my-own-games.github.io/)**
+
 **DISCLAIMER:** this project is AI coded with a solid and continuous human testing, full human projecting and supervision.
 
 **Status: beta.** MOG-Server and MOG-Client are in beta and provided as is. Back up your saves yourself too.
